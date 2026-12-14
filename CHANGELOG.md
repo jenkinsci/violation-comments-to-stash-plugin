@@ -2,6 +2,21 @@
 
 Changelog of Violation Comments to Bitbucket Server Plugin.
 
+## 1.136
+### No issue
+
+**fix: bump violation-comments-to-bitbucket-server-lib to 3.2.6 (#91)**
+
+ * Picks up the blocker-comments API migration (Bitbucket Server 9.4 
+ * removed the flat /rest/api/1.0/tasks resource) - see 
+ * tomasbjerre/violation-comments-to-bitbucket-server-lib#42. No plugin 
+ * code changes needed; the lib&#x27;s public API is unchanged. 
+ * Fixes #88. 
+ * Co-authored-by: Claude Sonnet 5 &lt;noreply@anthropic.com&gt; 
+
+[266c2bd34593837](https://github.com/jenkinsci/violation-comments-to-stash-plugin/commit/266c2bd34593837) Tomas Bjerre *2026-12-14 11:55:41*
+
+
 ## 1.135
 ### No issue
 
