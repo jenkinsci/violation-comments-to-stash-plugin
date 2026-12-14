@@ -15,7 +15,7 @@
 		<jenkins.version>${jenkins.baseline}.3</jenkins.version>
 		<findbugs.failOnError>false</findbugs.failOnError>
 		<maven.javadoc.skip>true</maven.javadoc.skip>
-		<violation-comments-lib>3.2.5</violation-comments-lib>
+		<violation-comments-lib>3.2.6</violation-comments-lib>
 		<violations-lib>3.0.5</violations-lib>
 		<violations-maven>3.5.1</violations-maven>
 		<changelog>2.5.7</changelog>
