@@ -2,6 +2,30 @@
 
 Changelog of Violation Comments to Bitbucket Server Plugin.
 
+## Unreleased
+### No issue
+
+**chore: ci**
+
+
+[7c2a1bc14944124](https://github.com/jenkinsci/violation-comments-to-stash-plugin/commit/7c2a1bc14944124) Tomas Bjerre *2026-12-14 09:43:31*
+
+**feat: Migrate from Commons Lang to native Java Platform functionality (#89)**
+
+
+[2a2e3594050af6e](https://github.com/jenkinsci/violation-comments-to-stash-plugin/commit/2a2e3594050af6e) Tim Jacomb *2026-08-07 16:03:23*
+
+**Use `jenkins.baseline` to reduce bom update mistakes (#86)**
+
+
+[032a0013e64606c](https://github.com/jenkinsci/violation-comments-to-stash-plugin/commit/032a0013e64606c) strangelookingnerd *2025-01-18 07:31:53*
+
+**Enable Jenkins Security Scan (#85)**
+
+
+[5fa178ce9045ac6](https://github.com/jenkinsci/violation-comments-to-stash-plugin/commit/5fa178ce9045ac6) strangelookingnerd *2024-08-09 16:03:20*
+
+
 ## 1.134
 ### No issue
 
