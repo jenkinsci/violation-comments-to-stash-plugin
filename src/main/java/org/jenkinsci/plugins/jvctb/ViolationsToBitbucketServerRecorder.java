@@ -4,7 +4,6 @@ import static hudson.tasks.BuildStepMonitor.NONE;
 import static org.jenkinsci.plugins.jvctb.perform.JvctbPerformer.jvctsPerform;
 
 import edu.umd.cs.findbugs.annotations.NonNull;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import hudson.FilePath;
 import hudson.Launcher;
 import hudson.ProxyConfiguration;
@@ -75,7 +74,6 @@ public class ViolationsToBitbucketServerRecorder extends Recorder implements Sim
   }
 
   /** The Jenkins.getInstance() will return null if not run on master! */
-  @SuppressFBWarnings("RCN_REDUNDANT_NULLCHECK_OF_NONNULL_VALUE")
   private ProxyConfigDetails createProxyConfigDetails(
       final PrintStream logger, final String urlString) throws MalformedURLException {
     final Jenkins jenkins = Jenkins.getInstance();

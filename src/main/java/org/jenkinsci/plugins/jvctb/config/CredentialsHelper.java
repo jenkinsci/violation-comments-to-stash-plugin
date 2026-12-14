@@ -15,8 +15,8 @@ import com.cloudbees.plugins.credentials.domains.DomainRequirement;
 import com.cloudbees.plugins.credentials.domains.URIRequirementBuilder;
 import com.cloudbees.plugins.credentials.impl.UsernamePasswordCredentialsImpl;
 import com.google.common.base.Optional;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import hudson.Util;
+import hudson.model.Descriptor;
 import hudson.model.Item;
 import hudson.model.Queue;
 import hudson.model.queue.Tasks;
@@ -31,7 +31,6 @@ import org.jenkinsci.plugins.plaincredentials.StringCredentials;
 
 /* Read more about credentials api here: https://github.com/jenkinsci/credentials-plugin/blob/master/docs/consumer.adoc */
 public class CredentialsHelper {
-  @SuppressFBWarnings("NP_NULL_PARAM_DEREF")
   public static ListBoxModel doFillCredentialsIdItems(
       final Item item, final String credentialsId, final String uri) {
     final StandardListBoxModel result = new StandardListBoxModel();
@@ -121,15 +120,19 @@ public class CredentialsHelper {
     if (Util.fixEmptyAndTrim(credentialsId) == null) {
       // If we couldn't find any existing credentials,
       // create new credentials with the principal and secret and use it.
-      final StandardUsernamePasswordCredentials newCredentials =
-          new UsernamePasswordCredentialsImpl(
-              CredentialsScope.SYSTEM,
-              null,
-              "Migrated by Violation comments to bitbucket plugin",
-              username,
-              password);
-      SystemCredentialsProvider.getInstance().getCredentials().add(newCredentials);
-      credentialsId = newCredentials.getId();
+      try {
+        final StandardUsernamePasswordCredentials newCredentials =
+            new UsernamePasswordCredentialsImpl(
+                CredentialsScope.SYSTEM,
+                null,
+                "Migrated by Violation comments to bitbucket plugin",
+                username,
+                password);
+        SystemCredentialsProvider.getInstance().getCredentials().add(newCredentials);
+        credentialsId = newCredentials.getId();
+      } catch (final Descriptor.FormException e) {
+        throw new IllegalStateException("Failed to migrate username/password to credentials", e);
+      }
     }
     if (Util.fixEmpty(credentialsId) != null) {
       return credentialsId;
